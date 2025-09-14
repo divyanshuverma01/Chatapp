@@ -1,4 +1,3 @@
-
 const socket = io();
 
 const chatArea = document.getElementById("chat-area");
@@ -59,6 +58,8 @@ pollForm.addEventListener("submit", e => {
 
   pollForm.reset();
 });
+
+// Fixed poll voting logic
 pollContainer.addEventListener("click", e => {
   if (!e.target.matches("button.vote")) return;
   const btn = e.target;
@@ -82,16 +83,23 @@ function escapeHtml(str) {
   });
 }
 
-
+// Updated to display clickable poll options with vote counts
 socket.on('new_poll', function(poll) {
     let pollDiv = document.createElement('div');
+    const pollId = 'poll-' + Date.now(); // Unique ID for each poll
     pollDiv.classList.add('poll');
+    pollDiv.setAttribute('id', pollId);
     pollDiv.innerHTML = `
-        <h3>${poll.question}</h3>
-        <ul>
-            ${poll.options.map(opt => `<li>${opt}</li>`).join('')}
-        </ul>
+        <h3>${escapeHtml(poll.question)}</h3>
+        <div>
+            <button class="vote" data-poll="${pollId}" data-opt="1">${escapeHtml(poll.options[0])}</button>
+            <span class="count1">0</span>
+        </div>
+        <div>
+            <button class="vote" data-poll="${pollId}" data-opt="2">${escapeHtml(poll.options[1])}</button>
+            <span class="count2">0</span>
+        </div>
     `;
-    document.getElementById('polls').appendChild(pollDiv);
+    // Changed this from 'polls' to 'poll-container' for correct placement
+    document.getElementById('poll-container').appendChild(pollDiv); 
 });
-
