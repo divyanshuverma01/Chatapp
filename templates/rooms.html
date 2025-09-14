@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+  <h2>Rooms</h2>
+  <p>Welcome, {{ username }}. Create a new room or join an existing one.</p>
+
+  <form method="post" class="inline-form">
+    <input name="room_name" placeholder="Room name" required />
+    <button type="submit">Create Room</button>
+  </form>
+
+  <h3>Existing Rooms</h3>
+  <ul class="room-list">
+    {% for r in rooms %}
+      <li>
+        <strong>{{ r.name }}</strong> <small>by {{ r.created_by }} | {{ r.created_at }}</small>
+        <a class="join" href="{{ url_for('chat', room_name=r.name) }}">Join</a>
+      </li>
+    {% else %}
+      <li>No rooms yet.</li>
+    {% endfor %}
+  </ul>
+{% endblock %}

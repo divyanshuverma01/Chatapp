@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block content %}
+  <div class="chat-wrapper">
+    <h2>Room: {{ room_name }}</h2>
+    <div id="chat-area" class="chat-area"></div>
+
+    <form id="msg-form" class="msg-form">
+      <input id="msg-input" autocomplete="off" placeholder="Type a message..." />
+      <button type="submit">Send</button>
+      <button id="leave-btn" type="button">Leave</button>
+    </form>
+
+    <div class="right-panel">
+      <div class="polls">
+        <h3>Polls</h3>
+        <form id="poll-form" class="poll-form">
+          <input id="poll-question" placeholder="Poll question" required />
+          <input id="opt1" placeholder="Option 1" required />
+          <input id="opt2" placeholder="Option 2" required />
+          <button type="submit">Create Poll</button>
+        </form>
+
+        <div id="poll-container"></div>
+        <div id="polls"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const USERNAME = "{{ username }}";
+    const ROOM = "{{ room_name }}";
+  </script>
+  <script src="{{ url_for('static', filename='chat.js') }}"></script>
+{% endblock %}

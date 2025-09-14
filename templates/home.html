@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+  <h1>Welcome to ChatApp</h1>
+  <p>Simple live chat demo using Flask, MySQL, and Socket.IO.</p>
+
+  <div class="home-cards">
+    <div class="card">
+      <h3>Join Rooms</h3>
+      <p>Go to Rooms to create or join a chat room.</p>
+      <a class="button" href="{{ url_for('rooms') }}">Rooms</a>
+    </div>
+
+    <div class="card">
+      <h3>Polls</h3>
+      <p>Generate quick client-side polls inside the chat — not saved to the database.</p>
+      <a class="button" href="{{ url_for('signin') }}">Sign in to use Polls</a>
+    </div>
+  </div>
+{% endblock %}
